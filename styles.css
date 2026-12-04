@@ -49,3 +49,7 @@ textarea{resize:vertical;min-height:92px}
 .primary:disabled{opacity:.45}
 a{color:var(--link)}
 @media (max-width:360px){.step h1{font-size:25px}.step h2{font-size:21px}}
+.chip.on::before{content:"✓ ";font-weight:700}
+.summary{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.summary-tag{background:rgba(42,109,244,.16);border:1px solid rgba(42,109,244,.45);color:var(--text);border-radius:999px;padding:6px 10px;font-size:13px}
+.summary-text{flex-basis:100%;color:var(--muted);font-size:13px;line-height:1.45}

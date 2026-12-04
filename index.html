@@ -56,16 +56,18 @@
         <div class="eyebrow">Шаг 3 из 5</div>
         <h2>Что хотите разобрать?</h2>
         <p class="muted">Один процесс. Не «весь завод».</p>
-        <div class="chips" id="chips" role="group" aria-label="Процесс">
-          <button type="button" class="chip" data-value="Заявки">Заявки</button>
-          <button type="button" class="chip" data-value="Документы">Документы</button>
-          <button type="button" class="chip" data-value="Отчёты">Отчёты</button>
-          <button type="button" class="chip" data-value="Переписка">Переписка</button>
-          <button type="button" class="chip" data-value="Другое">Другое</button>
+        <div class="chips" id="chips" role="group" aria-label="Что разобрать">
+          <button type="button" class="chip" data-value="Заявки" aria-pressed="false">Заявки</button>
+          <button type="button" class="chip" data-value="Документы" aria-pressed="false">Документы</button>
+          <button type="button" class="chip" data-value="Отчёты" aria-pressed="false">Отчёты</button>
+          <button type="button" class="chip" data-value="Переписка" aria-pressed="false">Переписка</button>
+          <button type="button" class="chip" data-value="Маркетплейсы" aria-pressed="false">Маркетплейсы</button>
+          <button type="button" class="chip" data-value="Другое" aria-pressed="false">Другое</button>
         </div>
+        <p class="hint" id="selectedCount">Можно выбрать несколько</p>
         <label class="field">
-          <span>Коротко о процессе</span>
-          <textarea id="process" maxlength="1000" rows="3" placeholder="Например: заявки с сайта и из почты теряются между менеджерами"></textarea>
+          <span>Своими словами или ТЗ</span>
+          <textarea id="process" maxlength="1000" rows="4" placeholder="Можно выбрать несколько тем и/или описать процесс: заявки с сайта, документы, отчёты, переписка…"></textarea>
         </label>
       </section>
 
@@ -81,7 +83,8 @@
 
       <section class="step" data-step="5" hidden>
         <div class="eyebrow">Шаг 5 из 5</div>
-        <h2>Согласие</h2>
+        <h2>Проверьте и подтвердите</h2>
+        <div class="summary" id="summary"></div>
         <label class="consent">
           <input id="consent" type="checkbox">
           <span>Согласен на обработку контактных данных для ответа на заявку. Данные не передаются третьим лицам; отозвать можно командой /stop.</span>
@@ -93,6 +96,7 @@
         <div class="success-icon">✓</div>
         <h2>Заявка отправлена</h2>
         <p class="lead">Спасибо! Виталий свяжется в течение рабочего дня.</p>
+        <p class="muted">Можно сразу отправить ТЗ или файл боту — он привяжет его к заявке.</p>
         <p class="muted">Пока можно посмотреть, как мы работаем:</p>
         <a class="link" href="https://t.me/nordekor" target="_blank" rel="noopener">@nordekor</a>
       </section>
@@ -103,6 +107,6 @@
       <button class="primary" id="fallbackBtn" type="button">Далее</button>
     </div>
   </div>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
