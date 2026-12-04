@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <title>Диагностика Нордекор</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <img class="brand-logo" src="assets/logo.jpg" alt="Нордекор">
+      <div class="brand-text">
+        <strong>НОРДЕКОР</strong>
+        <span>ИИ-агенты · автоматизация</span>
+      </div>
+      <div class="progress" id="progress" aria-label="Прогресс"></div>
+    </header>
+
+    <main class="screen" id="screen">
+      <section class="step" data-step="0">
+        <div class="eyebrow">Бесплатно · 30 минут</div>
+        <h1>Где ИИ-агент окупится, а где нет</h1>
+        <p class="lead">15 лет автоматизируем заводы. Разберу один ваш процесс: заявки, документы, отчёты или переписку.</p>
+        <ul class="benefits">
+          <li>1–3 рабочих места</li>
+          <li>1 честное «не надо»</li>
+          <li>без обязательств</li>
+        </ul>
+        <p class="hint">5 коротких вопросов · займёт минуту</p>
+      </section>
+
+      <section class="step" data-step="1" hidden>
+        <div class="eyebrow">Шаг 1 из 5</div>
+        <h2>Как вас зовут?</h2>
+        <p class="muted">Можно имя и фамилию.</p>
+        <label class="field">
+          <span>Имя</span>
+          <input id="name" type="text" autocomplete="name" maxlength="120" placeholder="Иван" required>
+        </label>
+      </section>
+
+      <section class="step" data-step="2" hidden>
+        <div class="eyebrow">Шаг 2 из 5</div>
+        <h2>Компания или проект</h2>
+        <p class="muted">Если частный проект — так и напишите.</p>
+        <label class="field">
+          <span>Компания</span>
+          <input id="company" type="text" autocomplete="organization" maxlength="160" placeholder="ООО «Ромашка»">
+        </label>
+      </section>
+
+      <section class="step" data-step="3" hidden>
+        <div class="eyebrow">Шаг 3 из 5</div>
+        <h2>Что хотите разобрать?</h2>
+        <p class="muted">Один процесс. Не «весь завод».</p>
+        <div class="chips" id="chips" role="group" aria-label="Процесс">
+          <button type="button" class="chip" data-value="Заявки">Заявки</button>
+          <button type="button" class="chip" data-value="Документы">Документы</button>
+          <button type="button" class="chip" data-value="Отчёты">Отчёты</button>
+          <button type="button" class="chip" data-value="Переписка">Переписка</button>
+          <button type="button" class="chip" data-value="Другое">Другое</button>
+        </div>
+        <label class="field">
+          <span>Коротко о процессе</span>
+          <textarea id="process" maxlength="1000" rows="3" placeholder="Например: заявки с сайта и из почты теряются между менеджерами"></textarea>
+        </label>
+      </section>
+
+      <section class="step" data-step="4" hidden>
+        <div class="eyebrow">Шаг 4 из 5</div>
+        <h2>Как связаться?</h2>
+        <p class="muted">Telegram, телефон или email. Можно «только Telegram».</p>
+        <label class="field">
+          <span>Контакт</span>
+          <input id="contact" type="text" maxlength="200" placeholder="+7 999 123-45-67 или email">
+        </label>
+      </section>
+
+      <section class="step" data-step="5" hidden>
+        <div class="eyebrow">Шаг 5 из 5</div>
+        <h2>Согласие</h2>
+        <label class="consent">
+          <input id="consent" type="checkbox">
+          <span>Согласен на обработку контактных данных для ответа на заявку. Данные не передаются третьим лицам; отозвать можно командой /stop.</span>
+        </label>
+        <p class="muted small">Это согласие по 152-ФЗ. Без него заявка не сохраняется.</p>
+      </section>
+
+      <section class="step" data-step="6" hidden>
+        <div class="success-icon">✓</div>
+        <h2>Заявка отправлена</h2>
+        <p class="lead">Спасибо! Виталий свяжется в течение рабочего дня.</p>
+        <p class="muted">Пока можно посмотреть, как мы работаем:</p>
+        <a class="link" href="https://t.me/nordekor" target="_blank" rel="noopener">@nordekor</a>
+      </section>
+    </main>
+
+    <div class="browser-note" id="browserNote" hidden>Откройте эту форму через Telegram-бота — так данные уйдут в CRM.</div>
+    <div class="fallback" id="fallback">
+      <button class="primary" id="fallbackBtn" type="button">Далее</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
