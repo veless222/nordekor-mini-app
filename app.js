@@ -135,9 +135,12 @@
   $("chips").addEventListener("click", (e) => {
     const btn = e.target.closest(".chip");
     if (!btn) return;
+    const previous = state.chip;
     Array.from(document.querySelectorAll(".chip")).forEach((b) => b.classList.toggle("on", b === btn));
     state.chip = btn.dataset.value || "";
-    if (!processEl.value) processEl.value = state.chip;
+    // Если поле ещё пустое или содержит предыдущий выбранный чип — обновляем его.
+    // Если пользователь уже ввёл свой текст — не затираем.
+    if (!processEl.value || processEl.value === previous) processEl.value = state.chip;
     sync();
   });
   [nameEl, companyEl, processEl, contactEl, consentEl].forEach((el) => el.addEventListener("input", sync));
